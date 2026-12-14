@@ -17,6 +17,29 @@
     />
     <link rel="stylesheet" href="hark.css" />
     <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      .x-form { display: grid; gap: 20px; padding: 22px 24px; border-radius: var(--r-m); background: var(--fill-tertiary); max-width: 820px; }
+      .x-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .x-field { display: grid; gap: 6px; align-content: start; }
+      .x-wide { grid-column: 1 / -1; }
+      .x-field label { font: var(--type-label); color: var(--text-primary); }
+      .x-opt { font-weight: var(--weight-regular); color: var(--text-secondary); }
+      .x-field input, .x-field select, .x-field textarea {
+        width: 100%; min-height: var(--tap); padding: 10px 12px; border-radius: var(--r-s);
+        border: 1px solid var(--stroke-primary); background: var(--fill-primary-on); color: var(--text-primary);
+        font: var(--type-body); font-size: 16px;
+      }
+      .x-field textarea { resize: vertical; min-height: 110px; }
+      .x-field ::placeholder { color: var(--text-secondary); }
+      .x-field :focus-visible { outline: 2px solid var(--text-primary); outline-offset: 1px; }
+      .x-field [aria-invalid="true"] { border-color: var(--fill-system-red); }
+      .x-error { font: var(--type-caption); color: var(--fill-system-red); min-height: 0; }
+      .x-error:empty { display: none; }
+      .x-submit { display: grid; gap: 8px; justify-items: start; }
+      .x-send { min-height: var(--tap); padding-inline: 18px; font: var(--type-label); cursor: pointer; background: var(--fill-primary); color: var(--text-primary-on); border-color: var(--fill-primary); }
+      .x-send:hover { box-shadow: inset 0 0 0 100px var(--hover-wash-primary-on); }
+      @media (max-width: 599px) { .x-grid { grid-template-columns: 1fr; } .x-form { padding: 18px; } }
+    </style>
   </head>
   <body>
     <div class="page" id="top">
@@ -33,7 +56,10 @@
           <aside class="callout" aria-label="Siguiente paso">
             <p class="callout__head"><span class="hark-mark" data-size="16"></span> Siguiente paso</p>
             <p class="callout__lead"><strong>Cuéntanos el problema.</strong> Te enviamos la cotización sin costo.</p>
-            <a class="btn" href="https://wa.me/56984045870?text=Hola%20TechSur%2C%20necesito%20soporte%20remoto" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+            <div class="links">
+              <a class="btn" href="https://wa.me/56984045870?text=Hola%20TechSur%2C%20necesito%20soporte%20remoto" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+              <a class="btn" href="#formulario">Describir mi problema</a>
+            </div>
           </aside>
         </section>
 
@@ -114,6 +140,78 @@
           </div>
         </section>
 
+        <section class="section" id="formulario" data-nav="Formulario">
+          <div class="head">
+            <p class="head__eyebrow">Cuéntanos qué pasó</p>
+            <h2>Describe el problema y lo enviamos por WhatsApp.</h2>
+            <p class="head__sub">Tus datos no se guardan ni se envían a otro lugar: solo arman el mensaje.</p>
+          </div>
+          <form class="x-form" id="x-form" novalidate>
+            <div class="x-grid">
+              <div class="x-field">
+                <label for="f-nombre">Nombre</label>
+                <input id="f-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="e-nombre" />
+                <p class="x-error" id="e-nombre" data-msg="Cuéntanos cómo te llamas."></p>
+              </div>
+              <div class="x-field">
+                <label for="f-comuna">Comuna o ciudad</label>
+                <input id="f-comuna" name="comuna" type="text" autocomplete="address-level2" required aria-describedby="e-comuna" />
+                <p class="x-error" id="e-comuna" data-msg="Indícanos tu comuna o ciudad."></p>
+              </div>
+              <div class="x-field">
+                <label for="f-equipo">Tipo de equipo</label>
+                <select id="f-equipo" name="equipo" required aria-describedby="e-equipo">
+                  <option value="">Elige una opción</option>
+                  <option>Computador de escritorio</option>
+                  <option>Notebook</option>
+                  <option>Impresora o escáner</option>
+                  <option>Cámaras de seguridad</option>
+                  <option>Otro</option>
+                </select>
+                <p class="x-error" id="e-equipo" data-msg="Elige el tipo de equipo."></p>
+              </div>
+              <div class="x-field">
+                <label for="f-sistema">Sistema operativo <span class="x-opt">(opcional)</span></label>
+                <select id="f-sistema" name="sistema">
+                  <option value="">Elige una opción</option>
+                  <option>Windows</option>
+                  <option>macOS</option>
+                  <option>Linux</option>
+                  <option>No sé</option>
+                </select>
+              </div>
+              <div class="x-field x-wide">
+                <label for="f-problema">¿Qué pasó?</label>
+                <textarea id="f-problema" name="problema" rows="4" required aria-describedby="e-problema" placeholder="Ej: el computador está muy lento desde ayer y aparecen ventanas de publicidad"></textarea>
+                <p class="x-error" id="e-problema" data-msg="Cuéntanos brevemente qué pasó."></p>
+              </div>
+              <div class="x-field">
+                <label for="f-desde">¿Desde cuándo? <span class="x-opt">(opcional)</span></label>
+                <select id="f-desde" name="desde">
+                  <option value="">Elige una opción</option>
+                  <option>Hoy</option>
+                  <option>Esta semana</option>
+                  <option>Hace más tiempo</option>
+                </select>
+              </div>
+              <div class="x-field">
+                <label for="f-urgencia">Urgencia</label>
+                <select id="f-urgencia" name="urgencia" required aria-describedby="e-urgencia">
+                  <option value="">Elige una opción</option>
+                  <option>Puede esperar</option>
+                  <option>Hoy si es posible</option>
+                  <option>Urgente</option>
+                </select>
+                <p class="x-error" id="e-urgencia" data-msg="Indícanos qué tan urgente es."></p>
+              </div>
+            </div>
+            <div class="x-submit">
+              <button class="btn x-send" type="submit">Enviar por WhatsApp</button>
+              <p class="fineprint">Se abrirá WhatsApp con tu mensaje listo. Solo debes presionar enviar.</p>
+            </div>
+          </form>
+        </section>
+
         <section class="section" id="seguridad" data-nav="Seguridad">
           <div class="head">
             <p class="head__eyebrow">Seguridad</p>
@@ -175,9 +273,40 @@
       <footer class="foot">
         <p>TechSur Soluciones · Victoria, La Araucanía · Cotización gratis por WhatsApp.</p>
         <nav aria-label="Volver a las secciones" data-auto></nav>
-        <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
       </footer>
     </div>
     <script src="hark.js"></script>
+    <script>
+      (function () {
+        var form = document.getElementById("x-form");
+        if (!form) return;
+        function check(el) {
+          var err = document.getElementById(el.getAttribute("aria-describedby"));
+          var bad = !el.value.trim();
+          el.setAttribute("aria-invalid", bad ? "true" : "false");
+          if (err) err.textContent = bad ? err.dataset.msg : "";
+          return !bad;
+        }
+        var required = form.querySelectorAll("[required]");
+        required.forEach(function (el) {
+          el.addEventListener(el.tagName === "SELECT" ? "change" : "input", function () {
+            if (el.getAttribute("aria-invalid") === "true") check(el);
+          });
+          el.addEventListener("blur", function () { if (el.dataset.touched || el.value) { el.dataset.touched = "1"; check(el); } });
+        });
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var first = null;
+          required.forEach(function (el) { if (!check(el) && !first) first = el; });
+          if (first) { first.focus(); return; }
+          var v = function (n) { return form.elements[n].value.trim(); };
+          var lines = ["Hola TechSur, necesito soporte remoto."];
+          [["Nombre", "nombre"], ["Comuna", "comuna"], ["Equipo", "equipo"], ["Sistema", "sistema"], ["Problema", "problema"], ["Desde", "desde"], ["Urgencia", "urgencia"]].forEach(function (p) {
+            if (v(p[1])) lines.push(p[0] + ": " + v(p[1]));
+          });
+          window.open("https://wa.me/56984045870?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+        });
+      })();
+    </script>
   </body>
 </html>
